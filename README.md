@@ -1,36 +1,167 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# IncomeStep FIA Calculator
 
-## Getting Started
+An explainable Fixed Indexed Annuity (FIA) calculator with advanced income modeling for retirement planning.
 
-First, run the development server:
+## Project Overview
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+IncomeStep is a production-ready Next.js application that helps users calculate and understand Fixed Indexed Annuity projections. It provides clear explanations of how every number is derived, making complex financial concepts accessible to everyone.
+
+## What Is a Fixed Indexed Annuity? (Plain English)
+
+A Fixed Indexed Annuity (FIA) is like a hybrid between a savings account and an investment. You give an insurance company a sum of money, and in return, they promise to:
+
+1. Protect your principal from market losses
+2. Provide growth potential based on market index performance
+3. Guarantee lifetime income payments when you retire
+
+Think of it as a safety net for your retirement that still offers some growth potential.
+
+## Key Concepts
+
+### Account Value vs Income Base
+
+- **Account Value**: The actual cash value of your annuity that earns interest. This is the money that grows with index performance.
+- **Income Base**: A separate value used solely to calculate your guaranteed income payments. This is not withdrawable and can grow differently than your account value.
+
+Understanding this distinction is crucial to understanding how FIAs work.
+
+## What This Calculator Does
+
+This calculator helps you understand:
+
+- How your annuity account value grows over time
+- How your income base (used for calculating payments) is determined
+- What your guaranteed monthly income will be
+- How different scenarios affect your outcomes
+
+Unlike traditional calculators that just show numbers, IncomeStep explains _why_ each number is what it is.
+
+## Newest Features
+
+### Advanced Income Increase Options
+
+#### Option B — Post-Income Income Base Roll-Up
+
+- Rare feature that allows income base to continue growing after income starts
+- Can be fixed % (1-3%) or index-linked
+- Income recalculated annually
+- Income never decreases
+
+#### Option C — Aggressive Market-Linked Income Reset
+
+- Illustrative feature that compares account value to income base
+- Income base resets upward if account value exceeds it
+- Income recalculated annually
+- Income never decreases
+
+### Income Increase Method Comparison
+
+| Feature       | COLA Rider | Post-Income Roll-Up | Aggressive Reset |
+| ------------- | ---------- | ------------------- | ---------------- |
+| Type          | Guaranteed | Rare/Optional       | Illustrative     |
+| Growth Source | Fixed Rate | Fixed or Index      | Account Value    |
+| Frequency     | Annual     | Annual              | Annual           |
+| Risk          | Low        | Medium              | High             |
+
+### Mutual Exclusivity
+
+Only one income increase option can be enabled at a time to avoid conflicting calculations.
+
+### Market-Linked Income Reset
+
+- Advanced toggleable feature that allows income to potentially increase after payments begin
+- Based on market performance (not guaranteed)
+- Income can never decrease - only maintains or increases
+- Shows warning about risks and uncertainties
+
+### Improved Toggle Components
+
+- Modern, blue-themed toggle switches for all boolean options
+- Smoother animations and better visual feedback
+- Enhanced accessibility with proper labeling
+
+## Explanation of Each Input
+
+| Input                      | Description                                                    |
+| -------------------------- | -------------------------------------------------------------- |
+| Initial Deposit            | The amount you initially invest in the annuity                 |
+| Bonus Percentage           | Additional percentage added to your initial deposit as a bonus |
+| Participation Rate         | Percentage of index gain that is credited to your account      |
+| Annual Cap                 | Maximum credited return percentage per year                    |
+| Index Annual Returns       | Expected return of the index each year (editable or preset)    |
+| Years Before Income Starts | Accumulation period before income payments begin               |
+| Income Model               | Flat, Step-Up, or Step-Up with Market-Linked Reset             |
+| Step-Up Rate               | Annual percentage increase to income base (Step-Up model only) |
+| Payout Rate                | Percentage of income base used to calculate annual payments    |
+| Projection Length          | Total number of years to project                               |
+
+## Tech Stack
+
+- **Framework**: Next.js 16 (App Router)
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS
+- **UI Components**: Custom-built React components
+- **Architecture**: Functional components with separated business logic
+
+## Folder Structure
+
+```
+/app              # Next.js app router pages
+/components        # Reusable UI components
+/lib              # Business logic and utilities
+/types            # TypeScript type definitions
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Component Details
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `InputField.tsx`: Standard input field with labels and tooltips
+- `SelectField.tsx`: Dropdown selection component
+- `Toggle.tsx`: On/off toggle switch
+- `SummaryCard.tsx`: Information cards for key metrics
+- `ProjectionTable.tsx`: Main results table with expandable explanations
+- `ExplanationPanel.tsx`: Dynamic educational content panel
+- `Tooltip.tsx`: Hover tooltip component
+- `ExportControls.tsx`: Print and export functionality
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Logic Files
 
-## Learn More
+- `fiaCalculator.ts`: Core calculation engine
+- `explainers.ts`: Plain English explanations
+- `exporters.ts`: Print and export utilities
+- `formatters.ts`: Data formatting functions
 
-To learn more about Next.js, take a look at the following resources:
+## How to Run Locally
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Clone the repository:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+   ```bash
+   git clone <repository-url>
+   ```
 
-## Deploy on Vercel
+2. Install dependencies:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+   ```bash
+   npm install
+   # or
+   yarn install
+   # or
+   pnpm install
+   ```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+3. Run the development server:
+
+   ```bash
+   npm run dev
+   # or
+   yarn dev
+   # or
+   pnpm dev
+   ```
+
+4. Open [http://localhost:3000](http://localhost:3000) in your browser
+
+## Disclaimer
+
+This calculator is for educational purposes only. It does not constitute financial advice. Actual annuity products vary by insurer and state regulations. Please consult with a qualified financial professional before making any financial decisions.
+
+## Future Enhancements
