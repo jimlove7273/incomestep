@@ -75,4 +75,5 @@ export type FiaSummary = {
   monthlyIncome: number;
   annualIncome: number;
   incomeType: string;
+  hasIncreasingIncome?: boolean; // Add this to indicate if income increases over time
 };

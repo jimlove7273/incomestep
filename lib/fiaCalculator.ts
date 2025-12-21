@@ -234,6 +234,15 @@ export function calculateFiaProjections(inputs: FiaInputs): {
   // For summary, we show the first year's income values
   const monthlyIncome = firstIncomeYear ? firstIncomeYear.monthlyIncome : 0;
   const annualIncome = firstIncomeYear ? firstIncomeYear.annualIncome : 0;
+
+  // Check if income increases over time
+  const hasIncreasingIncome =
+    inputs.increasingIncomeRider ||
+    inputs.postIncomeRollUp ||
+    inputs.aggressiveMarketLinkedReset ||
+    // Market-Linked Income Reset only increases income when used with Step-Up + Market-Linked Income Reset model
+    (inputs.marketLinkedIncomeReset && incomeModel === 'step-up-with-reset');
+
   const incomeType =
     incomeModel === 'flat'
       ? 'Flat Income'
@@ -246,6 +255,7 @@ export function calculateFiaProjections(inputs: FiaInputs): {
     monthlyIncome,
     annualIncome,
     incomeType,
+    hasIncreasingIncome,
   };
 
   return { projections, summary };

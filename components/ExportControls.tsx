@@ -17,11 +17,55 @@ export const ExportControls: React.FC<ExportControlsProps> = ({
 }) => {
   const handlePrint = () => {
     const printContent = generatePrintContent(projections, title);
-    const printWindow = window.open('', '_blank');
-    if (printWindow) {
-      printWindow.document.write(printContent);
-      printWindow.document.close();
-      printWindow.print();
+
+    // Create a hidden iframe for printing
+    const iframe = document.createElement('iframe');
+    iframe.style.position = 'absolute';
+    iframe.style.width = '0';
+    iframe.style.height = '0';
+    iframe.style.border = 'none';
+
+    document.body.appendChild(iframe);
+
+    const iframeDoc = iframe.contentDocument || iframe.contentWindow?.document;
+    if (iframeDoc) {
+      iframeDoc.open();
+      iframeDoc.write(printContent);
+      iframeDoc.close();
+
+      let hasPrinted = false;
+
+      // Function to handle printing
+      const doPrint = () => {
+        if (!hasPrinted) {
+          hasPrinted = true;
+          iframe.contentWindow?.focus();
+          iframe.contentWindow?.print();
+
+          // Clean up after printing
+          setTimeout(() => {
+            document.body.removeChild(iframe);
+          }, 1000);
+        }
+      };
+
+      // Wait for content to load then print
+      iframe.onload = () => {
+        doPrint();
+      };
+
+      // Fallback in case onload doesn't fire
+      setTimeout(() => {
+        doPrint();
+      }, 500);
+    } else {
+      // Fallback: open in new window if iframe fails
+      const printWindow = window.open('', '_blank');
+      if (printWindow) {
+        printWindow.document.write(printContent);
+        printWindow.document.close();
+        printWindow.print();
+      }
     }
   };
 
