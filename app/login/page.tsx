@@ -201,6 +201,10 @@ export default function LoginPage() {
               </button>
             </div>
           </form>
+          <p className="text-sm text-gray-400 text-center my-4">
+            Demo user: <span className="font-semibold">admin</span> | Demo
+            password: <span className="font-semibold">password</span>
+          </p>
         </div>
       </div>
     </div>
