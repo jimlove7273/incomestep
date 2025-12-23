@@ -251,6 +251,8 @@ export default function DiaCalculator() {
                     } as unknown as YearlyProjection),
                 )}
                 title="DIA Projection"
+                calculatorType="dia"
+                inputs={inputs}
               />
             </div>
 

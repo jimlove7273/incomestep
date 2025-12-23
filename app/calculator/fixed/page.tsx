@@ -200,6 +200,8 @@ export default function FixedAnnuityCalculator() {
                     } as unknown as YearlyProjection),
                 )}
                 title="Fixed Annuity Projection"
+                calculatorType="fixed"
+                inputs={inputs}
               />
             </div>
 

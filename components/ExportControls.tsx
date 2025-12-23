@@ -5,15 +5,21 @@ import {
   generatePrintContent,
 } from '../lib/exporters';
 import { YearlyProjection } from '../types/fia';
+import { FixedAnnuityInputs, MygaInputs, DiaInputs } from '../types/annuity';
+import { FiaInputs } from '../types/fia';
 
 type ExportControlsProps = {
   projections: YearlyProjection[];
   title: string;
+  calculatorType?: 'fixed' | 'myga' | 'dia' | 'fia'; // Added for explanation sheet
+  inputs?: FixedAnnuityInputs | MygaInputs | DiaInputs | FiaInputs; // Added for explanation sheet
 };
 
 export const ExportControls: React.FC<ExportControlsProps> = ({
   projections,
   title,
+  calculatorType,
+  inputs,
 }) => {
   const handlePrint = () => {
     const printContent = generatePrintContent(projections, title);
@@ -79,6 +85,18 @@ export const ExportControls: React.FC<ExportControlsProps> = ({
     exportToExcel(projections, `${title}_${date}`);
   };
 
+  const handleExplanationSheet = () => {
+    if (calculatorType && inputs) {
+      const encodedInputs = encodeURIComponent(JSON.stringify(inputs));
+      const explanationUrl = `/explanations?type=${calculatorType}&inputs=${encodedInputs}`;
+      window.open(explanationUrl, '_blank');
+    } else {
+      alert(
+        'Unable to generate explanation sheet. Calculator type and inputs are required.',
+      );
+    }
+  };
+
   return (
     <div className="flex flex-wrap gap-2 mb-6">
       <button
@@ -94,10 +112,10 @@ export const ExportControls: React.FC<ExportControlsProps> = ({
         Export to CSV
       </button>
       <button
-        onClick={handleExportExcel}
-        className="px-3 py-1.5 text-sm bg-purple-600 text-white rounded-md hover:bg-purple-700 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2 shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition-all duration-200"
+        onClick={handleExplanationSheet}
+        className="px-3 py-1.5 text-sm bg-amber-600 text-white rounded-md hover:bg-amber-700 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:ring-offset-2 shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition-all duration-200"
       >
-        Export to Excel
+        Print Explanation
       </button>
     </div>
   );

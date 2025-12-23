@@ -207,6 +207,8 @@ export default function MygaCalculator() {
                     } as unknown as YearlyProjection),
                 )}
                 title="MYGA Projection"
+                calculatorType="myga"
+                inputs={inputs}
               />
             </div>
 

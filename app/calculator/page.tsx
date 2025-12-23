@@ -710,6 +710,8 @@ export default function IncomeStepCalculator() {
               <ExportControls
                 projections={projections}
                 title="Fixed Indexed Annuity Projection"
+                calculatorType="fia"
+                inputs={inputs}
               />
             </div>
 

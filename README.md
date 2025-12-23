@@ -38,6 +38,18 @@ Unlike traditional calculators that just show numbers, IncomeStep explains _why_
 
 ## Newest Features
 
+### Printable Explanation Sheet
+
+The application now includes a Printable Explanation Sheet feature that provides:
+
+- Plain English breakdown of your annuity projections
+- Clear explanations of how each number was calculated
+- Plan-specific language tailored to your annuity type
+- Printable, 1-2 page documents for record keeping
+- Educational content without financial jargon
+
+To access the explanation sheet, click the "Print Explanation" button next to the standard print and export controls.
+
 ### Advanced Income Increase Options
 
 #### Option B — Post-Income Income Base Roll-Up
