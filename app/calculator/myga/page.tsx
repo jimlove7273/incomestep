@@ -3,11 +3,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useAuth } from '../../../context/authContext';
 import { useRouter } from 'next/navigation';
-import {
-  MygaInputs,
-  AnnuityYearlyProjection,
-  AnnuitySummary,
-} from '../../../types/annuity';
+import { MygaInputs } from '../../../types/annuity';
 import { YearlyProjection } from '../../../types/fia';
 import { calculateMyga } from '../../../lib/calculations/myga';
 import { InputField } from '../../../components/InputField';

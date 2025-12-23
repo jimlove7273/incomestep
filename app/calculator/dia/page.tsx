@@ -3,11 +3,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useAuth } from '../../../context/authContext';
 import { useRouter } from 'next/navigation';
-import {
-  DiaInputs,
-  AnnuityYearlyProjection,
-  AnnuitySummary,
-} from '../../../types/annuity';
+import { DiaInputs } from '../../../types/annuity';
 import { YearlyProjection } from '../../../types/fia';
 import { calculateDia } from '../../../lib/calculations/dia';
 import { InputField } from '../../../components/InputField';

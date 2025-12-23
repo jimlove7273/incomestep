@@ -122,12 +122,7 @@ export function explainYearCalculation(
     annualCap,
     incomeModel,
     stepUpRate,
-    postIncomeRollUp,
     postIncomeRollUpRate,
-    postIncomeRollUpType,
-    aggressiveMarketLinkedReset,
-    aggressiveResetFactor,
-    increasingIncomeRider,
     increasingIncomeRate,
   } = inputs;
 

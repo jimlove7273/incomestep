@@ -29,10 +29,10 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-linear-to-br from-blue-50 to-indigo-100 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
       <div className="sm:mx-auto sm:w-full sm:max-w-md">
         <div className="flex justify-center">
-          <div className="bg-gradient-to-r from-blue-600 to-indigo-700 rounded-full p-3 shadow-lg">
+          <div className="bg-linear-to-r from-blue-600 to-indigo-700 rounded-full p-3 shadow-lg">
             <svg
               className="h-12 w-12 text-white"
               fill="none"
@@ -49,14 +49,17 @@ export default function LoginPage() {
           </div>
         </div>
         <h2 className="mt-6 text-center text-3xl font-extrabold text-gray-900">
-          IncomeStep FIA Calculator
+          IncomeStep Calculator
         </h2>
+        <p className="mb-2 text-center text-md text-gray-500 font-semibold">
+          Your Annuity Journey Starts Here
+        </p>
         <p className="mt-2 text-center text-sm text-gray-600">
           Sign in to access your financial planning dashboard
         </p>
       </div>
 
-      <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
+      <div className="mt-6 sm:mx-auto sm:w-full sm:max-w-md">
         <div className="bg-white py-8 px-4 shadow-xl rounded-2xl sm:px-10 transition-all duration-300 hover:shadow-2xl">
           <form className="space-y-6" onSubmit={handleSubmit}>
             <div>
@@ -136,7 +139,7 @@ export default function LoginPage() {
             {error && (
               <div className="rounded-lg bg-red-50 p-4">
                 <div className="flex">
-                  <div className="flex-shrink-0">
+                  <div className="shrink-0">
                     <svg
                       className="h-5 w-5 text-red-400"
                       viewBox="0 0 20 20"
@@ -165,7 +168,7 @@ export default function LoginPage() {
                 className={`w-full flex justify-center py-3 px-4 border border-transparent rounded-xl shadow-sm text-sm font-medium text-white focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition duration-300 ${
                   isLoading
                     ? 'bg-blue-400 cursor-not-allowed'
-                    : 'bg-gradient-to-r from-blue-600 to-indigo-700 hover:from-blue-700 hover:to-indigo-800'
+                    : 'bg-linear-to-r from-blue-600 to-indigo-700 hover:from-blue-700 hover:to-indigo-800'
                 }`}
               >
                 {isLoading ? (

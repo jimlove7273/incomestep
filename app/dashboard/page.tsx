@@ -122,7 +122,7 @@ export default function DashboardPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-blue-50">
+    <div className="min-h-screen bg-linear-to-br from-gray-50 to-blue-50">
       <div className="bg-white shadow">
         <div className="max-w-7xl mx-auto px-4 py-6 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center">
@@ -154,7 +154,7 @@ export default function DashboardPage() {
         <div className="bg-white rounded-2xl shadow-xl overflow-hidden mb-12 transition-all duration-300 hover:shadow-2xl">
           <div className="px-6 py-8 sm:p-10">
             <div className="flex items-start">
-              <div className="flex-shrink-0">
+              <div className="shrink-0">
                 <div className="bg-blue-100 rounded-lg p-3">
                   <svg
                     className="h-8 w-8 text-blue-600"
@@ -210,7 +210,7 @@ export default function DashboardPage() {
         <div className="bg-white rounded-2xl shadow-xl overflow-hidden transition-all duration-300 hover:shadow-2xl">
           <div className="px-6 py-8 sm:p-10">
             <div className="flex items-start">
-              <div className="flex-shrink-0">
+              <div className="shrink-0">
                 <div className="bg-green-100 rounded-lg p-3">
                   <svg
                     className="h-8 w-8 text-green-600"
