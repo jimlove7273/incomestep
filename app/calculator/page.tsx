@@ -21,6 +21,7 @@ import { ProjectionTable } from '../../components/ProjectionTable';
 import { ExplanationPanel } from '../../components/ExplanationPanel';
 import { ExportControls } from '../../components/ExportControls';
 import { Toggle } from '../../components/Toggle';
+import Header from '../../components/Header';
 
 export default function IncomeStepCalculator() {
   const { isAuthenticated, logout } = useAuth();
@@ -136,21 +137,7 @@ export default function IncomeStepCalculator() {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <div className="bg-white shadow">
-        <div className="max-w-7xl mx-auto px-4 py-6 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center">
-            <h1 className="text-3xl font-bold text-gray-900">
-              IncomeStep Calculator
-            </h1>
-            <button
-              onClick={logout}
-              className="px-4 py-2 text-sm font-medium text-white bg-red-600 rounded-md hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500"
-            >
-              Logout
-            </button>
-          </div>
-        </div>
-      </div>
+      <Header title="IncomeStep Calculator" />
 
       <main className="max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">

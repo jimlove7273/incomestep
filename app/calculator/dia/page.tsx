@@ -10,6 +10,7 @@ import { InputField } from '../../../components/InputField';
 import { SelectField } from '../../../components/SelectField';
 import { Toggle } from '../../../components/Toggle';
 import { ExportControls } from '../../../components/ExportControls';
+import Header from '../../../components/Header';
 
 export default function DiaCalculator() {
   const { isAuthenticated } = useAuth();
@@ -62,21 +63,7 @@ export default function DiaCalculator() {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <div className="bg-white shadow">
-        <div className="max-w-7xl mx-auto px-4 py-6 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center">
-            <h1 className="text-3xl font-bold text-gray-900">
-              Deferred Income Annuity Calculator
-            </h1>
-            <button
-              onClick={() => router.push('/dashboard')}
-              className="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
-            >
-              Back to Dashboard
-            </button>
-          </div>
-        </div>
-      </div>
+      <Header title="Deferred Income Annuity Calculator" />
 
       <main className="max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -297,42 +284,53 @@ export default function DiaCalculator() {
                     </tr>
                   </thead>
                   <tbody className="bg-white divide-y divide-gray-200">
-                    {projections.map((projection) => (
-                      <tr key={projection.year}>
-                        <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
-                          {projection.year}
-                        </td>
-                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                          $
-                          {projection.accountValue.toLocaleString(undefined, {
-                            minimumFractionDigits: 2,
-                            maximumFractionDigits: 2,
-                          })}
-                        </td>
-                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                          {projection.monthlyIncome
-                            ? `$${projection.monthlyIncome.toLocaleString(
-                                undefined,
-                                {
-                                  minimumFractionDigits: 2,
-                                  maximumFractionDigits: 2,
-                                },
-                              )}`
-                            : '-'}
-                        </td>
-                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                          {projection.annualIncome
-                            ? `$${projection.annualIncome.toLocaleString(
-                                undefined,
-                                {
-                                  minimumFractionDigits: 2,
-                                  maximumFractionDigits: 2,
-                                },
-                              )}`
-                            : '-'}
-                        </td>
-                      </tr>
-                    ))}
+                    {projections.map((projection, index) => {
+                      // Calculate the year when income starts (after deferral period)
+                      const deferralYears =
+                        inputs.incomeStartAge - inputs.currentAge;
+                      const incomeStartYear = deferralYears + 1;
+                      const isIncomeRow = projection.year >= incomeStartYear;
+
+                      return (
+                        <tr
+                          key={projection.year}
+                          className={isIncomeRow ? 'bg-blue-50' : ''}
+                        >
+                          <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                            {projection.year}
+                          </td>
+                          <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                            $
+                            {projection.accountValue.toLocaleString(undefined, {
+                              minimumFractionDigits: 2,
+                              maximumFractionDigits: 2,
+                            })}
+                          </td>
+                          <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                            {projection.monthlyIncome
+                              ? `$${projection.monthlyIncome.toLocaleString(
+                                  undefined,
+                                  {
+                                    minimumFractionDigits: 2,
+                                    maximumFractionDigits: 2,
+                                  },
+                                )}`
+                              : '-'}
+                          </td>
+                          <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                            {projection.annualIncome
+                              ? `$${projection.annualIncome.toLocaleString(
+                                  undefined,
+                                  {
+                                    minimumFractionDigits: 2,
+                                    maximumFractionDigits: 2,
+                                  },
+                                )}`
+                              : '-'}
+                          </td>
+                        </tr>
+                      );
+                    })}
                   </tbody>
                 </table>
               </div>

@@ -8,6 +8,7 @@ import { YearlyProjection } from '../../../types/fia';
 import { calculateFixedAnnuity } from '../../../lib/calculations/fixedAnnuity';
 import { InputField } from '../../../components/InputField';
 import { ExportControls } from '../../../components/ExportControls';
+import Header from '../../../components/Header';
 
 export default function FixedAnnuityCalculator() {
   const { isAuthenticated } = useAuth();
@@ -57,21 +58,7 @@ export default function FixedAnnuityCalculator() {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <div className="bg-white shadow">
-        <div className="max-w-7xl mx-auto px-4 py-6 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center">
-            <h1 className="text-3xl font-bold text-gray-900">
-              Fixed Annuity Calculator
-            </h1>
-            <button
-              onClick={() => router.push('/dashboard')}
-              className="px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
-            >
-              Back to Dashboard
-            </button>
-          </div>
-        </div>
-      </div>
+      <Header title="Fixed Annuity Calculator" />
 
       <main className="max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
