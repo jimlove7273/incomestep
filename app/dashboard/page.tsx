@@ -4,6 +4,7 @@ import React from 'react';
 import { useAuth } from '../../context/authContext';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
+import Header from '../../components/Header';
 
 export default function DashboardPage() {
   const { isAuthenticated, logout } = useAuth();
@@ -123,21 +124,7 @@ export default function DashboardPage() {
 
   return (
     <div className="min-h-screen bg-linear-to-br from-gray-50 to-blue-50">
-      <div className="bg-white shadow">
-        <div className="max-w-7xl mx-auto px-4 py-6 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center">
-            <h1 className="text-3xl font-bold text-gray-900">
-              IncomeStep Dashboard
-            </h1>
-            <button
-              onClick={handleLogout}
-              className="px-4 py-2 text-sm font-medium text-white bg-red-600 rounded-md hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 transition-colors duration-200"
-            >
-              Logout
-            </button>
-          </div>
-        </div>
-      </div>
+      <Header title="IncomeStep Dashboard" showDashboardLink={false} />
 
       <main className="max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
