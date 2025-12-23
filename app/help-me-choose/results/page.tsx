@@ -146,7 +146,7 @@ export default function HelpMeChooseResults() {
                   </svg>
                 </div>
               </div>
-              <div className="ml-6 flex-grow">
+              <div className="ml-6 grow">
                 <div className="flex justify-between items-start">
                   <div>
                     <h3 className="text-2xl font-bold text-gray-900 mb-2">
@@ -270,7 +270,7 @@ export default function HelpMeChooseResults() {
                     </svg>
                   </div>
                 </div>
-                <div className="ml-6 flex-grow">
+                <div className="ml-6 grow">
                   <div className="flex justify-between items-start">
                     <div>
                       <h3 className="text-2xl font-bold text-gray-900 mb-2">
