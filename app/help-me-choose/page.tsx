@@ -33,7 +33,20 @@ export default function HelpMeChoose() {
 
   const totalSteps = 5;
 
-  const handleAnswerChange = (question: keyof QuestionAnswers, value: any) => {
+  const handleAnswerChange = (
+    question: keyof QuestionAnswers,
+    value:
+      | boolean
+      | 'soon'
+      | 'later'
+      | 'flexible'
+      | 'high'
+      | 'medium'
+      | 'low'
+      | 'highest-income'
+      | 'stability'
+      | 'flexibility',
+  ) => {
     setAnswers((prev) => ({
       ...prev,
       [question]: value,
@@ -162,7 +175,7 @@ export default function HelpMeChoose() {
                   >
                     <div className="flex items-center">
                       <div
-                        className={`flex-shrink-0 h-5 w-5 rounded-full border flex items-center justify-center mr-3 ${
+                        className={`shrink-0 h-5 w-5 rounded-full border flex items-center justify-center mr-3 ${
                           answers.wantsLifetimeIncome
                             ? 'border-blue-500 bg-blue-500'
                             : 'border-gray-300'
@@ -208,7 +221,7 @@ export default function HelpMeChoose() {
                   >
                     <div className="flex items-center">
                       <div
-                        className={`flex-shrink-0 h-5 w-5 rounded-full border flex items-center justify-center mr-3 ${
+                        className={`shrink-0 h-5 w-5 rounded-full border flex items-center justify-center mr-3 ${
                           !answers.wantsLifetimeIncome
                             ? 'border-blue-500 bg-blue-500'
                             : 'border-gray-300'
@@ -263,7 +276,7 @@ export default function HelpMeChoose() {
                   >
                     <div className="flex items-center">
                       <div
-                        className={`flex-shrink-0 h-5 w-5 rounded-full border flex items-center justify-center mr-3 ${
+                        className={`shrink-0 h-5 w-5 rounded-full border flex items-center justify-center mr-3 ${
                           answers.incomeStartTimeframe === 'soon'
                             ? 'border-blue-500 bg-blue-500'
                             : 'border-gray-300'
@@ -309,7 +322,7 @@ export default function HelpMeChoose() {
                   >
                     <div className="flex items-center">
                       <div
-                        className={`flex-shrink-0 h-5 w-5 rounded-full border flex items-center justify-center mr-3 ${
+                        className={`shrink-0 h-5 w-5 rounded-full border flex items-center justify-center mr-3 ${
                           answers.incomeStartTimeframe === 'later'
                             ? 'border-blue-500 bg-blue-500'
                             : 'border-gray-300'
@@ -336,7 +349,8 @@ export default function HelpMeChoose() {
                           Later (More than 5 years)
                         </h3>
                         <p className="text-sm text-gray-600 mt-1">
-                          I'm planning for future income needs, like retirement
+                          I&apos;m planning for future income needs, like
+                          retirement
                         </p>
                       </div>
                     </div>
@@ -354,7 +368,7 @@ export default function HelpMeChoose() {
                   >
                     <div className="flex items-center">
                       <div
-                        className={`flex-shrink-0 h-5 w-5 rounded-full border flex items-center justify-center mr-3 ${
+                        className={`shrink-0 h-5 w-5 rounded-full border flex items-center justify-center mr-3 ${
                           answers.incomeStartTimeframe === 'flexible'
                             ? 'border-blue-500 bg-blue-500'
                             : 'border-gray-300'
@@ -407,7 +421,7 @@ export default function HelpMeChoose() {
                   >
                     <div className="flex items-center">
                       <div
-                        className={`flex-shrink-0 h-5 w-5 rounded-full border flex items-center justify-center mr-3 ${
+                        className={`shrink-0 h-5 w-5 rounded-full border flex items-center justify-center mr-3 ${
                           answers.marketLinkedPreference
                             ? 'border-blue-500 bg-blue-500'
                             : 'border-gray-300'
@@ -431,7 +445,7 @@ export default function HelpMeChoose() {
                       </div>
                       <div>
                         <h3 className="font-medium text-gray-900">
-                          Yes, I'm comfortable with market exposure
+                          Yes, I&apos;m comfortable with market exposure
                         </h3>
                         <p className="text-sm text-gray-600 mt-1">
                           I want the potential for higher returns linked to
@@ -453,7 +467,7 @@ export default function HelpMeChoose() {
                   >
                     <div className="flex items-center">
                       <div
-                        className={`flex-shrink-0 h-5 w-5 rounded-full border flex items-center justify-center mr-3 ${
+                        className={`shrink-0 h-5 w-5 rounded-full border flex items-center justify-center mr-3 ${
                           !answers.marketLinkedPreference
                             ? 'border-blue-500 bg-blue-500'
                             : 'border-gray-300'
@@ -508,7 +522,7 @@ export default function HelpMeChoose() {
                   >
                     <div className="flex items-center">
                       <div
-                        className={`flex-shrink-0 h-5 w-5 rounded-full border flex items-center justify-center mr-3 ${
+                        className={`shrink-0 h-5 w-5 rounded-full border flex items-center justify-center mr-3 ${
                           answers.guaranteePreference === 'high'
                             ? 'border-blue-500 bg-blue-500'
                             : 'border-gray-300'
@@ -554,7 +568,7 @@ export default function HelpMeChoose() {
                   >
                     <div className="flex items-center">
                       <div
-                        className={`flex-shrink-0 h-5 w-5 rounded-full border flex items-center justify-center mr-3 ${
+                        className={`shrink-0 h-5 w-5 rounded-full border flex items-center justify-center mr-3 ${
                           answers.guaranteePreference === 'medium'
                             ? 'border-blue-500 bg-blue-500'
                             : 'border-gray-300'
@@ -600,7 +614,7 @@ export default function HelpMeChoose() {
                   >
                     <div className="flex items-center">
                       <div
-                        className={`flex-shrink-0 h-5 w-5 rounded-full border flex items-center justify-center mr-3 ${
+                        className={`shrink-0 h-5 w-5 rounded-full border flex items-center justify-center mr-3 ${
                           answers.guaranteePreference === 'low'
                             ? 'border-blue-500 bg-blue-500'
                             : 'border-gray-300'
@@ -627,8 +641,8 @@ export default function HelpMeChoose() {
                           Less Important
                         </h3>
                         <p className="text-sm text-gray-600 mt-1">
-                          I'm willing to accept more risk for higher potential
-                          returns
+                          I&apos;m willing to accept more risk for higher
+                          potential returns
                         </p>
                       </div>
                     </div>
@@ -655,7 +669,7 @@ export default function HelpMeChoose() {
                   >
                     <div className="flex items-center">
                       <div
-                        className={`flex-shrink-0 h-5 w-5 rounded-full border flex items-center justify-center mr-3 ${
+                        className={`shrink-0 h-5 w-5 rounded-full border flex items-center justify-center mr-3 ${
                           answers.priority === 'highest-income'
                             ? 'border-blue-500 bg-blue-500'
                             : 'border-gray-300'
@@ -699,7 +713,7 @@ export default function HelpMeChoose() {
                   >
                     <div className="flex items-center">
                       <div
-                        className={`flex-shrink-0 h-5 w-5 rounded-full border flex items-center justify-center mr-3 ${
+                        className={`shrink-0 h-5 w-5 rounded-full border flex items-center justify-center mr-3 ${
                           answers.priority === 'stability'
                             ? 'border-blue-500 bg-blue-500'
                             : 'border-gray-300'
@@ -742,7 +756,7 @@ export default function HelpMeChoose() {
                   >
                     <div className="flex items-center">
                       <div
-                        className={`flex-shrink-0 h-5 w-5 rounded-full border flex items-center justify-center mr-3 ${
+                        className={`shrink-0 h-5 w-5 rounded-full border flex items-center justify-center mr-3 ${
                           answers.priority === 'flexibility'
                             ? 'border-blue-500 bg-blue-500'
                             : 'border-gray-300'

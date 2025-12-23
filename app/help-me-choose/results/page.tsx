@@ -129,7 +129,7 @@ export default function HelpMeChooseResults() {
         <div className="bg-white rounded-2xl shadow-xl overflow-hidden mb-12 transition-all duration-300 hover:shadow-2xl">
           <div className="px-6 py-8 sm:p-10">
             <div className="flex items-start">
-              <div className="flex-shrink-0">
+              <div className="shrink-0">
                 <div className="bg-yellow-100 rounded-lg p-3">
                   <svg
                     className="h-8 w-8 text-yellow-600"
@@ -253,7 +253,7 @@ export default function HelpMeChooseResults() {
           <div className="bg-white rounded-2xl shadow-xl overflow-hidden transition-all duration-300 hover:shadow-2xl">
             <div className="px-6 py-8 sm:p-10">
               <div className="flex items-start">
-                <div className="flex-shrink-0">
+                <div className="shrink-0">
                   <div className="bg-gray-100 rounded-lg p-3">
                     <svg
                       className="h-8 w-8 text-gray-600"
