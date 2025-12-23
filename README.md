@@ -1,4 +1,4 @@
-# IncomeStep FIA Calculator
+# IncomeStep Calculator
 
 An explainable Fixed Indexed Annuity (FIA) calculator with advanced income modeling for retirement planning.
 

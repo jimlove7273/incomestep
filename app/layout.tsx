@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'IncomeStep FIA Calculator',
+  title: 'IncomeStep Calculator',
   description:
     'An explainable Fixed Indexed Annuity (FIA) Flat and Step-Up Income Calculator for non-finance users.',
 };
