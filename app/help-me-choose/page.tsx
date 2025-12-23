@@ -74,51 +74,6 @@ export default function HelpMeChoose() {
     return null;
   }
 
-  // Product information for recommendations
-  const productInfo = {
-    fia: {
-      name: 'Fixed Indexed Annuity',
-      description:
-        'Market-linked growth with downside protection and optional lifetime income',
-      pros: [
-        'Market upside potential',
-        'Principal protection',
-        'Flexible income options',
-      ],
-      cons: ['Complexity', 'Caps and spreads', 'Surrender charges'],
-    },
-    fixed: {
-      name: 'Fixed Annuity',
-      description: 'Guaranteed interest rate with predictable growth',
-      pros: [
-        'Predictable returns',
-        'Principal guarantee',
-        'Simple to understand',
-      ],
-      cons: ['Lower potential returns', 'Interest rate risk', 'Inflation risk'],
-    },
-    myga: {
-      name: 'MYGA',
-      description: 'Locked-in guaranteed growth for a fixed term',
-      pros: ['Guaranteed rate', 'No market risk', 'FDIC-like protection'],
-      cons: ['Rate never changes', 'Limited flexibility', 'Opportunity cost'],
-    },
-    dia: {
-      name: 'Deferred Income Annuity',
-      description: 'Guaranteed lifetime income starting in the future',
-      pros: [
-        'Lifetime income guarantee',
-        'High payout rates',
-        'Longevity protection',
-      ],
-      cons: [
-        'No access to funds',
-        'No death benefit (life only)',
-        'Inflation risk',
-      ],
-    },
-  };
-
   return (
     <div className="min-h-screen bg-gray-50">
       <div className="bg-white shadow">

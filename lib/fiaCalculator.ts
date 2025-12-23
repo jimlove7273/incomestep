@@ -142,7 +142,6 @@ export function calculateFiaProjections(inputs: FiaInputs): {
 
         // If account value exceeds threshold, reset income base
         if (accountValue > resetThreshold) {
-          const previousIncomeBaseForReset = incomeBase;
           incomeBase = accountValue;
           const newAnnualIncome = incomeBase * (payoutRate / 100);
           currentAnnualIncome = newAnnualIncome;
@@ -165,7 +164,6 @@ export function calculateFiaProjections(inputs: FiaInputs): {
 
         // If hypothetical income is higher, use it (income can never decrease)
         if (hypotheticalAnnualIncome > currentAnnualIncome) {
-          const previousIncomeBaseForReset = incomeBase;
           currentAnnualIncome = hypotheticalAnnualIncome;
           annualIncome = currentAnnualIncome;
           monthlyIncome = annualIncome / 12;

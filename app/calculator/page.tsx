@@ -24,7 +24,7 @@ import { Toggle } from '../../components/Toggle';
 import Header from '../../components/Header';
 
 export default function IncomeStepCalculator() {
-  const { isAuthenticated, logout } = useAuth();
+  const { isAuthenticated } = useAuth();
   const router = useRouter();
 
   // Redirect to login if not authenticated

@@ -1,9 +1,5 @@
 import React from 'react';
-import {
-  exportToCSV,
-  exportToExcel,
-  generatePrintContent,
-} from '../lib/exporters';
+import { exportToCSV, generatePrintContent } from '../lib/exporters';
 import { YearlyProjection } from '../types/fia';
 import { FixedAnnuityInputs, MygaInputs, DiaInputs } from '../types/annuity';
 import { FiaInputs } from '../types/fia';
@@ -79,12 +75,6 @@ export const ExportControls: React.FC<ExportControlsProps> = ({
     const date = new Date().toISOString().split('T')[0];
     exportToCSV(projections, `${title}_${date}`);
   };
-
-  const handleExportExcel = () => {
-    const date = new Date().toISOString().split('T')[0];
-    exportToExcel(projections, `${title}_${date}`);
-  };
-
   const handleExplanationSheet = () => {
     if (calculatorType && inputs) {
       const encodedInputs = encodeURIComponent(JSON.stringify(inputs));

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { useAuth } from '../../../context/authContext';
 import { useRouter } from 'next/navigation';
 import { DiaInputs } from '../../../types/annuity';
@@ -284,7 +284,7 @@ export default function DiaCalculator() {
                     </tr>
                   </thead>
                   <tbody className="bg-white divide-y divide-gray-200">
-                    {projections.map((projection, index) => {
+                    {projections.map((projection) => {
                       // Calculate the year when income starts (after deferral period)
                       const deferralYears =
                         inputs.incomeStartAge - inputs.currentAge;
