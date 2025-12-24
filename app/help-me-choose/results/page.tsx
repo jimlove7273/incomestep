@@ -9,6 +9,7 @@ import {
   getSecondBestMatch,
 } from '../../../lib/scoring';
 import Header from '../../../components/Header';
+import { useSearchParams } from 'next/navigation';
 
 export default function HelpMeChooseResults() {
   const { isAuthenticated } = useAuth();
@@ -21,15 +22,34 @@ export default function HelpMeChooseResults() {
     }
   }, [isAuthenticated, router]);
 
-  // For now, we'll use default answers for demonstration
-  // In a real implementation, these would come from the previous step
-  const [answers] = useState({
-    wantsLifetimeIncome: false,
-    incomeStartTimeframe: 'flexible' as 'flexible' | 'soon' | 'later',
-    marketLinkedPreference: false,
-    guaranteePreference: 'medium' as 'medium' | 'high' | 'low',
-    priority: 'stability' as 'stability' | 'highest-income' | 'flexibility',
-  });
+  // Get answers from query parameters
+  const searchParams = useSearchParams();
+
+  const wantsLifetimeIncome =
+    searchParams.get('wantsLifetimeIncome') === 'true';
+  const incomeStartTimeframe =
+    (searchParams.get('incomeStartTimeframe') as
+      | 'flexible'
+      | 'soon'
+      | 'later') || 'flexible';
+  const marketLinkedPreference =
+    searchParams.get('marketLinkedPreference') === 'true';
+  const guaranteePreference =
+    (searchParams.get('guaranteePreference') as 'high' | 'medium' | 'low') ||
+    'medium';
+  const priority =
+    (searchParams.get('priority') as
+      | 'stability'
+      | 'highest-income'
+      | 'flexibility') || 'stability';
+
+  const answers = {
+    wantsLifetimeIncome,
+    incomeStartTimeframe,
+    marketLinkedPreference,
+    guaranteePreference,
+    priority,
+  };
 
   const scores = calculateProductScores(answers);
   const bestMatch = getBestMatch(scores);

@@ -67,8 +67,21 @@ export default function HelpMeChoose() {
   };
 
   const handleSubmit = () => {
-    // Navigate to results page with answers as query params or state
-    router.push('/help-me-choose/results');
+    // Navigate to results page with answers as query params
+    const searchParams = new URLSearchParams();
+    searchParams.set(
+      'wantsLifetimeIncome',
+      answers.wantsLifetimeIncome.toString(),
+    );
+    searchParams.set('incomeStartTimeframe', answers.incomeStartTimeframe);
+    searchParams.set(
+      'marketLinkedPreference',
+      answers.marketLinkedPreference.toString(),
+    );
+    searchParams.set('guaranteePreference', answers.guaranteePreference);
+    searchParams.set('priority', answers.priority);
+
+    router.push(`/help-me-choose/results?${searchParams.toString()}`);
   };
 
   if (!isAuthenticated) {
