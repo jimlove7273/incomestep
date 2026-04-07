@@ -1,20 +1,20 @@
-'use client';
+"use client";
 
-import React from 'react';
-import { useSearchParams } from 'next/navigation';
-import { FixedAnnuityInputs, MygaInputs, DiaInputs } from '../../types/annuity';
-import { calculateFixedAnnuity } from '../../lib/calculations/fixedAnnuity';
-import { calculateMyga } from '../../lib/calculations/myga';
-import { calculateDia } from '../../lib/calculations/dia';
-import { calculateFiaProjections } from '../../lib/fiaCalculator';
-import { FiaInputs } from '../../types/fia';
-import { AnnuityYearlyProjection, AnnuitySummary } from '../../types/annuity';
+import React, { Suspense } from "react";
+import { useSearchParams } from "next/navigation";
+import { FixedAnnuityInputs, MygaInputs, DiaInputs } from "../../types/annuity";
+import { calculateFixedAnnuity } from "../../lib/calculations/fixedAnnuity";
+import { calculateMyga } from "../../lib/calculations/myga";
+import { calculateDia } from "../../lib/calculations/dia";
+import { calculateFiaProjections } from "../../lib/fiaCalculator";
+import { FiaInputs } from "../../types/fia";
+import { AnnuityYearlyProjection, AnnuitySummary } from "../../types/annuity";
 
 // Explanation sheet component
 const ExplanationSheet = () => {
   const searchParams = useSearchParams();
-  const calculatorType = searchParams.get('type');
-  const inputsParam = searchParams.get('inputs');
+  const calculatorType = searchParams.get("type");
+  const inputsParam = searchParams.get("inputs");
 
   if (!calculatorType || !inputsParam) {
     return (
@@ -52,22 +52,22 @@ const ExplanationSheet = () => {
   let summary: AnnuitySummary = {};
 
   switch (calculatorType) {
-    case 'fixed':
+    case "fixed":
       const fixedResult = calculateFixedAnnuity(inputs as FixedAnnuityInputs);
       projections = fixedResult.projections;
       summary = fixedResult.summary;
       break;
-    case 'myga':
+    case "myga":
       const mygaResult = calculateMyga(inputs as MygaInputs);
       projections = mygaResult.projections;
       summary = mygaResult.summary;
       break;
-    case 'dia':
+    case "dia":
       const diaResult = calculateDia(inputs as DiaInputs);
       projections = diaResult.projections;
       summary = diaResult.summary;
       break;
-    case 'fia':
+    case "fia":
       const fiaResult = calculateFiaProjections(inputs as FiaInputs);
       projections = fiaResult.projections;
       // Convert FIA summary to AnnuitySummary format
@@ -94,10 +94,10 @@ const ExplanationSheet = () => {
   }
 
   // Get current date
-  const dateGenerated = new Date().toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
+  const dateGenerated = new Date().toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
   });
 
   // Render explanation based on type
@@ -142,7 +142,7 @@ const ExplanationSheet = () => {
           <p className="text-gray-600 mb-4">Generated on {dateGenerated}</p>
           <div className="border-t border-gray-200 pt-4">
             <p className="text-sm text-gray-500 italic">
-              This explanation sheet provides a plain-English breakdown of your{' '}
+              This explanation sheet provides a plain-English breakdown of your{" "}
               {getAnnuityName(calculatorType).toLowerCase()} projection.
             </p>
           </div>
@@ -151,11 +151,11 @@ const ExplanationSheet = () => {
         {/* Section 1: What This Projection Shows */}
         <Section title="What This Projection Shows">
           <p className="mb-4">
-            This page explains how your{' '}
+            This page explains how your{" "}
             {getAnnuityName(calculatorType).toLowerCase()} results were
             estimated based on the inputs you selected.
           </p>
-          {calculatorType === 'fia' && (
+          {calculatorType === "fia" && (
             <p className="mb-4">
               Your monthly income represents the guaranteed payments you could
               receive after your accumulation period ends. These payments can
@@ -163,21 +163,21 @@ const ExplanationSheet = () => {
               option.
             </p>
           )}
-          {calculatorType === 'fixed' && (
+          {calculatorType === "fixed" && (
             <p className="mb-4">
               Your account value shows how your investment grows over time with
               a guaranteed fixed interest rate. The final value is what your
               account will be worth after the term.
             </p>
           )}
-          {calculatorType === 'myga' && (
+          {calculatorType === "myga" && (
             <p className="mb-4">
               Your account value shows how your investment grows over time with
               a guaranteed fixed interest rate. The final value is what your
               account will be worth after the guarantee period.
             </p>
           )}
-          {calculatorType === 'dia' && (
+          {calculatorType === "dia" && (
             <p className="mb-4">
               Your monthly income represents the guaranteed payments that will
               start at your chosen income start age. These payments can last for
@@ -258,16 +258,16 @@ const ExplanationSheet = () => {
 // Helper function to get annuity name
 const getAnnuityName = (type: string): string => {
   switch (type) {
-    case 'fixed':
-      return 'Fixed Annuity';
-    case 'myga':
-      return 'MYGA (Multi-Year Guarantee Annuity)';
-    case 'dia':
-      return 'Deferred Income Annuity';
-    case 'fia':
-      return 'Fixed Indexed Annuity';
+    case "fixed":
+      return "Fixed Annuity";
+    case "myga":
+      return "MYGA (Multi-Year Guarantee Annuity)";
+    case "dia":
+      return "Deferred Income Annuity";
+    case "fia":
+      return "Fixed Indexed Annuity";
     default:
-      return 'Annuity';
+      return "Annuity";
   }
 };
 
@@ -277,11 +277,11 @@ const renderInputsExplanation = (
   inputs: FixedAnnuityInputs | MygaInputs | DiaInputs | FiaInputs,
 ) => {
   switch (type) {
-    case 'fixed':
+    case "fixed":
       return (
         <div className="space-y-2">
           <p className="font-medium">
-            You invested{' '}
+            You invested{" "}
             <span className="font-bold">
               $
               {(
@@ -294,7 +294,7 @@ const renderInputsExplanation = (
           </p>
 
           <p className="font-medium mt-3">
-            Your annual interest rate is{' '}
+            Your annual interest rate is{" "}
             <span className="font-bold">
               {(inputs as FixedAnnuityInputs).annualInterestRate}%
             </span>
@@ -304,7 +304,7 @@ const renderInputsExplanation = (
           </p>
 
           <p className="font-medium mt-3">
-            Your term length is{' '}
+            Your term length is{" "}
             <span className="font-bold">
               {(inputs as FixedAnnuityInputs).termLength} years
             </span>
@@ -314,11 +314,11 @@ const renderInputsExplanation = (
           </p>
         </div>
       );
-    case 'myga':
+    case "myga":
       return (
         <div className="space-y-2">
           <p className="font-medium">
-            You invested{' '}
+            You invested{" "}
             <span className="font-bold">
               ${(inputs as MygaInputs).initialInvestment?.toLocaleString()}
             </span>
@@ -328,7 +328,7 @@ const renderInputsExplanation = (
           </p>
 
           <p className="font-medium mt-3">
-            Your guaranteed rate is{' '}
+            Your guaranteed rate is{" "}
             <span className="font-bold">
               {(inputs as MygaInputs).guaranteedRate}%
             </span>
@@ -339,7 +339,7 @@ const renderInputsExplanation = (
           </p>
 
           <p className="font-medium mt-3">
-            Your guarantee period is{' '}
+            Your guarantee period is{" "}
             <span className="font-bold">
               {(inputs as MygaInputs).guaranteePeriod} years
             </span>
@@ -349,11 +349,11 @@ const renderInputsExplanation = (
           </p>
         </div>
       );
-    case 'dia':
+    case "dia":
       return (
         <div className="space-y-2">
           <p className="font-medium">
-            You invested{' '}
+            You invested{" "}
             <span className="font-bold">
               ${(inputs as DiaInputs).initialInvestment?.toLocaleString()}
             </span>
@@ -363,7 +363,7 @@ const renderInputsExplanation = (
           </p>
 
           <p className="font-medium mt-3">
-            Your current age is{' '}
+            Your current age is{" "}
             <span className="font-bold">
               {(inputs as DiaInputs).currentAge} years
             </span>
@@ -373,7 +373,7 @@ const renderInputsExplanation = (
           </p>
 
           <p className="font-medium mt-3">
-            Your income starts at age{' '}
+            Your income starts at age{" "}
             <span className="font-bold">
               {(inputs as DiaInputs).incomeStartAge}
             </span>
@@ -383,7 +383,7 @@ const renderInputsExplanation = (
           </p>
 
           <p className="font-medium mt-3">
-            Your payout option is{' '}
+            Your payout option is{" "}
             <span className="font-bold">
               {formatPayoutOption((inputs as DiaInputs).payoutOption)}
             </span>
@@ -395,7 +395,7 @@ const renderInputsExplanation = (
           {(inputs as DiaInputs).colaRider && (
             <>
               <p className="font-medium mt-3">
-                You added a COLA rider at{' '}
+                You added a COLA rider at{" "}
                 <span className="font-bold">
                   {(inputs as DiaInputs).colaRate}%
                 </span>
@@ -408,11 +408,11 @@ const renderInputsExplanation = (
           )}
         </div>
       );
-    case 'fia':
+    case "fia":
       return (
         <div className="space-y-2">
           <p className="font-medium">
-            Your initial deposit was{' '}
+            Your initial deposit was{" "}
             <span className="font-bold">
               ${(inputs as FiaInputs).initialDeposit?.toLocaleString()}
             </span>
@@ -422,7 +422,7 @@ const renderInputsExplanation = (
           </p>
 
           <p className="font-medium mt-3">
-            Your bonus percentage is{' '}
+            Your bonus percentage is{" "}
             <span className="font-bold">
               {(inputs as FiaInputs).bonusPercentage}%
             </span>
@@ -433,7 +433,7 @@ const renderInputsExplanation = (
           </p>
 
           <p className="font-medium mt-3">
-            Your participation rate is{' '}
+            Your participation rate is{" "}
             <span className="font-bold">
               {(inputs as FiaInputs).participationRate}%
             </span>
@@ -443,7 +443,7 @@ const renderInputsExplanation = (
           </p>
 
           <p className="font-medium mt-3">
-            Your annual cap is{' '}
+            Your annual cap is{" "}
             <span className="font-bold">
               {(inputs as FiaInputs).annualCap}%
             </span>
@@ -453,7 +453,7 @@ const renderInputsExplanation = (
           </p>
 
           <p className="font-medium mt-3">
-            Your income starts after{' '}
+            Your income starts after{" "}
             <span className="font-bold">
               {(inputs as FiaInputs).yearsBeforeIncomeStarts} years
             </span>
@@ -463,7 +463,7 @@ const renderInputsExplanation = (
           </p>
 
           <p className="font-medium mt-3">
-            Your income model is{' '}
+            Your income model is{" "}
             <span className="font-bold">
               {formatIncomeModel((inputs as FiaInputs).incomeModel)}
             </span>
@@ -485,7 +485,7 @@ const renderSimpleMathExplanation = (
   summary: AnnuitySummary,
 ) => {
   switch (type) {
-    case 'dia':
+    case "dia":
       return (
         <div className="space-y-2">
           <p>
@@ -493,16 +493,16 @@ const renderSimpleMathExplanation = (
             calculated:
           </p>
           <p>
-            Your $ {(inputs as DiaInputs).initialInvestment?.toLocaleString()}{' '}
+            Your $ {(inputs as DiaInputs).initialInvestment?.toLocaleString()}{" "}
             deposit is converted into future guaranteed income. If we spread
             this amount over an estimated 25 years of payments:
           </p>
           <p className="font-bold">
             $ {(inputs as DiaInputs).initialInvestment?.toLocaleString()} ÷ (25
-            years × 12 months) = ${' '}
+            years × 12 months) = ${" "}
             {Math.round(
               (inputs as DiaInputs).initialInvestment! / (25 * 12),
-            ).toLocaleString()}{' '}
+            ).toLocaleString()}{" "}
             per month
           </p>
           <p>
@@ -521,19 +521,19 @@ const renderSimpleMathExplanation = (
                 month
               </p>
               <p className="text-sm">
-                Year 2: ${' '}
+                Year 2: ${" "}
                 {Math.round(
                   summary.startingMonthlyIncome! *
                     (1 + (inputs as DiaInputs).colaRate! / 100),
-                ).toLocaleString()}{' '}
+                ).toLocaleString()}{" "}
                 per month ({(inputs as DiaInputs).colaRate}% increase)
               </p>
               <p className="text-sm">
-                Year 3: ${' '}
+                Year 3: ${" "}
                 {Math.round(
                   summary.startingMonthlyIncome! *
                     Math.pow(1 + (inputs as DiaInputs).colaRate! / 100, 2),
-                ).toLocaleString()}{' '}
+                ).toLocaleString()}{" "}
                 per month
               </p>
             </div>
@@ -544,24 +544,24 @@ const renderSimpleMathExplanation = (
           </p>
         </div>
       );
-    case 'fixed':
+    case "fixed":
       return (
         <div className="space-y-2">
           <p>Here&apos;s a simple way to think about how your money grows:</p>
           <p>
-            Your ${' '}
-            {(inputs as FixedAnnuityInputs).initialInvestment?.toLocaleString()}{' '}
+            Your ${" "}
+            {(inputs as FixedAnnuityInputs).initialInvestment?.toLocaleString()}{" "}
             grows each year at the fixed rate:
           </p>
           <p className="font-bold">
-            ${' '}
-            {(inputs as FixedAnnuityInputs).initialInvestment?.toLocaleString()}{' '}
-            × {(inputs as FixedAnnuityInputs).annualInterestRate}% = ${' '}
+            ${" "}
+            {(inputs as FixedAnnuityInputs).initialInvestment?.toLocaleString()}{" "}
+            × {(inputs as FixedAnnuityInputs).annualInterestRate}% = ${" "}
             {Math.round(
               ((inputs as FixedAnnuityInputs).initialInvestment! *
                 (inputs as FixedAnnuityInputs).annualInterestRate!) /
                 100,
-            ).toLocaleString()}{' '}
+            ).toLocaleString()}{" "}
             growth in the first year
           </p>
           <p>
@@ -575,22 +575,22 @@ const renderSimpleMathExplanation = (
           </p>
         </div>
       );
-    case 'myga':
+    case "myga":
       return (
         <div className="space-y-2">
           <p>Here&apos;s a simple way to think about how your MYGA works:</p>
           <p>
-            Your $ {(inputs as MygaInputs).initialInvestment?.toLocaleString()}{' '}
+            Your $ {(inputs as MygaInputs).initialInvestment?.toLocaleString()}{" "}
             grows each year at the guaranteed rate:
           </p>
           <p className="font-bold">
-            $ {(inputs as MygaInputs).initialInvestment?.toLocaleString()} ×{' '}
-            {(inputs as MygaInputs).guaranteedRate}% = ${' '}
+            $ {(inputs as MygaInputs).initialInvestment?.toLocaleString()} ×{" "}
+            {(inputs as MygaInputs).guaranteedRate}% = ${" "}
             {Math.round(
               ((inputs as MygaInputs).initialInvestment! *
                 (inputs as MygaInputs).guaranteedRate!) /
                 100,
-            ).toLocaleString()}{' '}
+            ).toLocaleString()}{" "}
             growth in the first year
           </p>
           <p>
@@ -604,7 +604,7 @@ const renderSimpleMathExplanation = (
           </p>
         </div>
       );
-    case 'fia':
+    case "fia":
       return (
         <div className="space-y-2">
           <p>Here&apos;s a simple way to think about how your FIA works:</p>
@@ -620,14 +620,14 @@ const renderSimpleMathExplanation = (
           </p>
           <p>For your income calculation:</p>
           <p className="font-bold">
-            Income Base: ${' '}
+            Income Base: ${" "}
             {summary.startingAnnualIncome
               ? Math.round(
                   summary.startingAnnualIncome! /
                     ((inputs as FiaInputs).payoutRate! / 100),
                 ).toLocaleString()
-              : 'N/A'}{' '}
-            × Payout Rate: {(inputs as FiaInputs).payoutRate}% = ${' '}
+              : "N/A"}{" "}
+            × Payout Rate: {(inputs as FiaInputs).payoutRate}% = ${" "}
             {summary.startingAnnualIncome?.toLocaleString()} per year
           </p>
           <p>
@@ -652,7 +652,7 @@ const renderWhyThisMakesSense = (
   summary: AnnuitySummary,
 ) => {
   switch (type) {
-    case 'dia':
+    case "dia":
       return (
         <p>
           This result makes sense because a Deferred Income Annuity turns a lump
@@ -664,7 +664,7 @@ const renderWhyThisMakesSense = (
           you might calculate with simple division.
         </p>
       );
-    case 'fixed':
+    case "fixed":
       return (
         <p>
           This result makes sense because a Fixed Annuity provides predictable
@@ -674,7 +674,7 @@ const renderWhyThisMakesSense = (
           benefits from this compounding effect.
         </p>
       );
-    case 'myga':
+    case "myga":
       return (
         <p>
           This result makes sense because a MYGA works like a long-term savings
@@ -684,7 +684,7 @@ const renderWhyThisMakesSense = (
           of Deposit (CD) but with tax deferral benefits.
         </p>
       );
-    case 'fia':
+    case "fia":
       return (
         <p>
           This result makes sense because a Fixed Indexed Annuity provides
@@ -703,12 +703,12 @@ const renderWhyThisMakesSense = (
 // Helper function to format payout option
 const formatPayoutOption = (option: string): string => {
   switch (option) {
-    case 'life-only':
-      return 'Life Only';
-    case 'period-certain':
-      return 'Life + Period Certain';
-    case 'cash-refund':
-      return 'Life + Cash Refund';
+    case "life-only":
+      return "Life Only";
+    case "period-certain":
+      return "Life + Period Certain";
+    case "cash-refund":
+      return "Life + Cash Refund";
     default:
       return option;
   }
@@ -717,12 +717,12 @@ const formatPayoutOption = (option: string): string => {
 // Helper function to format income model
 const formatIncomeModel = (model: string): string => {
   switch (model) {
-    case 'flat':
-      return 'Flat Income';
-    case 'step-up':
-      return 'Step-Up Income';
-    case 'step-up-with-reset':
-      return 'Step-Up + Market-Linked Income Reset';
+    case "flat":
+      return "Flat Income";
+    case "step-up":
+      return "Step-Up Income";
+    case "step-up-with-reset":
+      return "Step-Up + Market-Linked Income Reset";
     default:
       return model;
   }
@@ -735,7 +735,7 @@ const renderCalculationExplanation = (
   summary: AnnuitySummary,
 ) => {
   switch (type) {
-    case 'fixed':
+    case "fixed":
       return (
         <div className="space-y-2">
           <p>
@@ -749,7 +749,7 @@ const renderCalculationExplanation = (
           </p>
         </div>
       );
-    case 'myga':
+    case "myga":
       return (
         <div className="space-y-2">
           <p>
@@ -764,7 +764,7 @@ const renderCalculationExplanation = (
           </p>
         </div>
       );
-    case 'dia':
+    case "dia":
       return (
         <div className="space-y-2">
           <p>
@@ -778,7 +778,7 @@ const renderCalculationExplanation = (
           </p>
         </div>
       );
-    case 'fia':
+    case "fia":
       return (
         <div className="space-y-2">
           <p>
@@ -805,7 +805,7 @@ const renderIncomeChangeExplanation = (
   summary: AnnuitySummary,
 ) => {
   switch (type) {
-    case 'fixed':
+    case "fixed":
       return (
         <div className="space-y-2">
           <p>
@@ -819,7 +819,7 @@ const renderIncomeChangeExplanation = (
           </p>
         </div>
       );
-    case 'myga':
+    case "myga":
       return (
         <div className="space-y-2">
           <p>
@@ -833,7 +833,7 @@ const renderIncomeChangeExplanation = (
           </p>
         </div>
       );
-    case 'dia':
+    case "dia":
       return (
         <div className="space-y-2">
           <p>
@@ -850,7 +850,7 @@ const renderIncomeChangeExplanation = (
           </p>
         </div>
       );
-    case 'fia':
+    case "fia":
       return (
         <div className="space-y-2">
           <p>
@@ -891,4 +891,16 @@ const Section: React.FC<{ title: string; children: React.ReactNode }> = ({
   </div>
 );
 
-export default ExplanationSheet;
+export default function ExplanationPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-gray-50 p-8">
+          <p className="text-gray-500">Loading...</p>
+        </div>
+      }
+    >
+      <ExplanationSheet />
+    </Suspense>
+  );
+}

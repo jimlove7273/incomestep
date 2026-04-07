@@ -1,24 +1,24 @@
-'use client';
+"use client";
 
-import React, { useState, useEffect } from 'react';
-import { useAuth } from '../../../context/authContext';
-import { useRouter } from 'next/navigation';
+import React, { useState, useEffect, Suspense } from "react";
+import { useAuth } from "../../../context/authContext";
+import { useRouter } from "next/navigation";
 import {
   calculateProductScores,
   getBestMatch,
   getSecondBestMatch,
-} from '../../../lib/scoring';
-import Header from '../../../components/Header';
-import { useSearchParams } from 'next/navigation';
+} from "../../../lib/scoring";
+import Header from "../../../components/Header";
+import { useSearchParams } from "next/navigation";
 
-export default function HelpMeChooseResults() {
+function HelpMeChooseResultsContent() {
   const { isAuthenticated } = useAuth();
   const router = useRouter();
 
   // Redirect to login if not authenticated
   useEffect(() => {
     if (!isAuthenticated) {
-      router.push('/login');
+      router.push("/login");
     }
   }, [isAuthenticated, router]);
 
@@ -26,22 +26,22 @@ export default function HelpMeChooseResults() {
   const searchParams = useSearchParams();
 
   const wantsLifetimeIncome =
-    searchParams.get('wantsLifetimeIncome') === 'true';
+    searchParams.get("wantsLifetimeIncome") === "true";
   const incomeStartTimeframe =
-    (searchParams.get('incomeStartTimeframe') as
-      | 'flexible'
-      | 'soon'
-      | 'later') || 'flexible';
+    (searchParams.get("incomeStartTimeframe") as
+      | "flexible"
+      | "soon"
+      | "later") || "flexible";
   const marketLinkedPreference =
-    searchParams.get('marketLinkedPreference') === 'true';
+    searchParams.get("marketLinkedPreference") === "true";
   const guaranteePreference =
-    (searchParams.get('guaranteePreference') as 'high' | 'medium' | 'low') ||
-    'medium';
+    (searchParams.get("guaranteePreference") as "high" | "medium" | "low") ||
+    "medium";
   const priority =
-    (searchParams.get('priority') as
-      | 'stability'
-      | 'highest-income'
-      | 'flexibility') || 'stability';
+    (searchParams.get("priority") as
+      | "stability"
+      | "highest-income"
+      | "flexibility") || "stability";
 
   const answers = {
     wantsLifetimeIncome,
@@ -67,49 +67,49 @@ export default function HelpMeChooseResults() {
     }
   > = {
     fia: {
-      name: 'Fixed Indexed Annuity',
+      name: "Fixed Indexed Annuity",
       description:
-        'Market-linked growth with downside protection and optional lifetime income',
+        "Market-linked growth with downside protection and optional lifetime income",
       pros: [
-        'Market upside potential',
-        'Principal protection',
-        'Flexible income options',
+        "Market upside potential",
+        "Principal protection",
+        "Flexible income options",
       ],
-      cons: ['Complexity', 'Caps and spreads', 'Surrender charges'],
-      route: '/calculator/fia',
+      cons: ["Complexity", "Caps and spreads", "Surrender charges"],
+      route: "/calculator/fia",
     },
     fixed: {
-      name: 'Fixed Annuity',
-      description: 'Guaranteed interest rate with predictable growth',
+      name: "Fixed Annuity",
+      description: "Guaranteed interest rate with predictable growth",
       pros: [
-        'Predictable returns',
-        'Principal guarantee',
-        'Simple to understand',
+        "Predictable returns",
+        "Principal guarantee",
+        "Simple to understand",
       ],
-      cons: ['Lower potential returns', 'Interest rate risk', 'Inflation risk'],
-      route: '/calculator/fixed',
+      cons: ["Lower potential returns", "Interest rate risk", "Inflation risk"],
+      route: "/calculator/fixed",
     },
     myga: {
-      name: 'MYGA',
-      description: 'Locked-in guaranteed growth for a fixed term',
-      pros: ['Guaranteed rate', 'No market risk', 'FDIC-like protection'],
-      cons: ['Rate never changes', 'Limited flexibility', 'Opportunity cost'],
-      route: '/calculator/myga',
+      name: "MYGA",
+      description: "Locked-in guaranteed growth for a fixed term",
+      pros: ["Guaranteed rate", "No market risk", "FDIC-like protection"],
+      cons: ["Rate never changes", "Limited flexibility", "Opportunity cost"],
+      route: "/calculator/myga",
     },
     dia: {
-      name: 'Deferred Income Annuity',
-      description: 'Guaranteed lifetime income starting in the future',
+      name: "Deferred Income Annuity",
+      description: "Guaranteed lifetime income starting in the future",
       pros: [
-        'Lifetime income guarantee',
-        'High payout rates',
-        'Longevity protection',
+        "Lifetime income guarantee",
+        "High payout rates",
+        "Longevity protection",
       ],
       cons: [
-        'No access to funds',
-        'No death benefit (life only)',
-        'Inflation risk',
+        "No access to funds",
+        "No death benefit (life only)",
+        "Inflation risk",
       ],
-      route: '/calculator/dia',
+      route: "/calculator/dia",
     },
   };
 
@@ -244,7 +244,7 @@ export default function HelpMeChooseResults() {
                     </svg>
                   </button>
                   <button
-                    onClick={() => router.push('/dashboard')}
+                    onClick={() => router.push("/dashboard")}
                     className="inline-flex items-center px-6 py-3 border border-gray-300 text-base font-medium rounded-md shadow-sm text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors duration-200"
                   >
                     Compare with Others
@@ -281,7 +281,7 @@ export default function HelpMeChooseResults() {
                   <div className="flex justify-between items-start">
                     <div>
                       <h3 className="text-2xl font-bold text-gray-900 mb-2">
-                        🥈 Alternative Option:{' '}
+                        🥈 Alternative Option:{" "}
                         {productInfo[secondBestMatch]?.name}
                       </h3>
                       <p className="text-gray-600 mb-6 max-w-2xl">
@@ -373,7 +373,7 @@ export default function HelpMeChooseResults() {
                       </svg>
                     </button>
                     <button
-                      onClick={() => router.push('/dashboard')}
+                      onClick={() => router.push("/dashboard")}
                       className="inline-flex items-center px-6 py-3 border border-gray-300 text-base font-medium rounded-md shadow-sm text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors duration-200"
                     >
                       Compare with Others
@@ -397,10 +397,10 @@ export default function HelpMeChooseResults() {
                   key={product}
                   className={`border rounded-xl p-6 transition-all duration-200 ${
                     product === bestMatch
-                      ? 'border-yellow-300 bg-yellow-50'
+                      ? "border-yellow-300 bg-yellow-50"
                       : product === secondBestMatch
-                      ? 'border-gray-300 bg-gray-50'
-                      : 'border-gray-200'
+                        ? "border-gray-300 bg-gray-50"
+                        : "border-gray-200"
                   }`}
                 >
                   <h4 className="font-semibold text-gray-900 mb-2">
@@ -431,5 +431,19 @@ export default function HelpMeChooseResults() {
         </div>
       </main>
     </div>
+  );
+}
+
+export default function HelpMeChooseResults() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-gray-50 p-8">
+          <p className="text-gray-500">Loading...</p>
+        </div>
+      }
+    >
+      <HelpMeChooseResultsContent />
+    </Suspense>
   );
 }
